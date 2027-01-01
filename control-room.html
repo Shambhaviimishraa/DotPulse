@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08111f">
+  <title>DOT PULSE | Control Room</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="control-room.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark">●</span><span>DOT PULSE<small>CONTROL ROOM</small></span></a>
+    <span class="connection"><i id="connectionDot"></i><span id="connectionText">CONNECTING</span></span>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">DEMONSTRATION OPERATIONS CENTER</p>
+        <h1>Incident<br><em>monitoring.</em></h1>
+        <p class="lead">Live view of prototype reports received from the DOT PULSE user app. This is a demonstration dashboard, not an official police control room.</p>
+        <div class="actions"><a class="btn primary" href="/">OPEN USER APP</a><button id="refreshBtn" class="btn ghost">REFRESH</button></div>
+      </div>
+      <div class="pulse-art"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="pulse-core"><b>DP</b><small>OPS</small></div></div>
+    </section>
+    <section class="grid four">
+      <article class="metric"><p>Total reports</p><strong id="totalCount">0</strong><small>Received by this server</small></article>
+      <article class="metric"><p>Awaiting response</p><strong id="pendingCount">0</strong><small>Five-minute timer active</small></article>
+      <article class="metric"><p>Simulated escalations</p><strong id="escalatedCount">0</strong><small>Help or timer expired</small></article>
+      <article class="metric"><p>Safe confirmations</p><strong id="safeCount">0</strong><small>User confirmed safe</small></article>
+    </section>
+    <section class="panel section">
+      <div class="section-head"><div><p class="eyebrow">LIVE INCOMING DATA</p><h2>Incident reports</h2></div><span class="pill active">LIVE UPDATES</span></div>
+      <div id="incidentList" class="event-list"><p class="muted">Waiting for reports...</p></div>
+    </section>
+    <section class="panel section">
+      <p class="eyebrow">MAP VIEW</p><h2>Reported locations</h2>
+      <p class="muted">A map link appears for reports that include GPS coordinates.</p>
+      <div id="mapList" class="event-list"><p class="muted">No locations received yet.</p></div>
+    </section>
+    <footer class="disclaimer"><b>Demonstration only</b><p>Reports are simulated prototype notifications. They are not verified accidents and are not transmitted to police or emergency services. Data is stored in server memory and will be cleared when the server restarts.</p><a href="/">← Back to user app</a></footer>
+  </main>
+</body>
+</html>

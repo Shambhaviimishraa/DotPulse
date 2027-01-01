@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08111f">
+  <title>DOT PULSE | Road Safety</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark">●</span><span>DOT PULSE<small>ROAD SAFETY SYSTEM</small></span></a>
+    <span class="connection"><i id="connectionDot"></i><span id="connectionText">CONNECTING</span></span>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">SMART INCIDENT DETECTION</p>
+        <h1>Every second<br><em>matters.</em></h1>
+        <p class="lead">A road-safety prototype that watches for unusual motion or sound, asks the user to confirm their safety, and creates a report if help is needed or the timer expires.</p>
+        <div class="actions">
+          <button id="startBtn" class="btn primary">START JOURNEY MONITORING</button>
+          <button id="stopBtn" class="btn ghost" disabled>STOP</button>
+        </div>
+        <p class="hint">Keep the phone secured while travelling. Monitoring requires permission and an active browser session.</p>
+      </div>
+      <div class="pulse-art" aria-label="DOT PULSE monitoring illustration">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="pulse-core"><b>DP</b><small>MONITOR</small></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><div><p class="eyebrow">LIVE STATUS</p><h2>Journey dashboard</h2></div><span id="monitorBadge" class="pill">MONITORING OFF</span></div>
+      <div class="grid four">
+        <article class="metric"><span class="metric-icon">⌁</span><p>Motion</p><strong id="motionStatus">Waiting</strong><small id="motionValue">No sensor readings</small></article>
+        <article class="metric"><span class="metric-icon">♫</span><p>Sound</p><strong id="soundStatus">Waiting</strong><small id="soundValue">Microphone not active</small></article>
+        <article class="metric"><span class="metric-icon">◎</span><p>GPS</p><strong id="gpsStatus">Not set</strong><small id="gpsValue">Location permission needed</small></article>
+        <article class="metric"><span class="metric-icon">✓</span><p>Safety</p><strong id="safetyStatus">Ready</strong><small id="safetyValue">No active verification</small></article>
+      </div>
+    </section>
+
+    <section class="panel verify" id="verificationPanel" hidden>
+      <div class="warning-icon">!</div>
+      <p class="eyebrow danger-text">POSSIBLE INCIDENT DETECTED</p>
+      <h2>Are you safe?</h2>
+      <p id="verificationReason">Unusual activity was detected. Please confirm your safety.</p>
+      <div class="timer" id="countdown">05:00</div>
+      <p class="timer-caption">TIME TO CONFIRM</p>
+      <div class="actions centered">
+        <button id="safeBtn" class="btn safe">I'M SAFE</button>
+        <button id="helpBtn" class="btn danger">NEED HELP</button>
+      </div>
+      <p class="hint">If no response is received within five minutes, a simulated emergency report will be sent to the configured test control room and test email recipient.</p>
+    </section>
+
+    <section class="section panel">
+      <div class="section-head"><div><p class="eyebrow">LOCATION SERVICES</p><h2>Current location</h2></div><button id="locationBtn" class="btn ghost">REFRESH GPS</button></div>
+      <p id="locationText" class="muted">Location has not been requested.</p>
+      <a id="mapLink" class="text-link" target="_blank" rel="noopener noreferrer" hidden>Open location in map ↗</a>
+    </section>
+
+    <section class="section panel">
+      <div class="section-head"><div><p class="eyebrow">PROTOTYPE TESTING</p><h2>Test detection workflow</h2></div></div>
+      <p class="muted">Use this button to test the five-minute verification flow without creating a real accident. It uses the same backend timer and control-room workflow.</p>
+      <button id="demoBtn" class="btn outline">SIMULATE POSSIBLE INCIDENT</button>
+      <p id="notice" class="notice" role="status"></p>
+    </section>
+
+    <section class="section panel">
+      <div class="section-head"><div><p class="eyebrow">RECENT ACTIVITY</p><h2>My incident history</h2></div></div>
+      <div id="userEvents" class="event-list"><p class="muted">No events yet.</p></div>
+    </section>
+
+    <footer class="disclaimer">
+      <b>Prototype safety notice</b>
+      <p>DOT PULSE is an experimental hackathon prototype, not a certified crash detector or emergency service. Sensor triggers can be false or missed. Reports and emails are test notifications, not police dispatch. Do not rely on this app for personal safety or emergency response. In a real emergency in India, contact 112 directly.</p>
+      <a href="/control-room">Open the demonstration control room →</a>
+    </footer>
+  </main>
+</body>
+</html>

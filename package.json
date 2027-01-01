@@ -1,0 +1,17 @@
+{
+  "name": "dot-pulse-prototype",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DOT PULSE road-safety monitoring hackathon prototype",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "nodemailer": "^6.10.0",
+    "socket.io": "^4.8.1"
+  }
+}
